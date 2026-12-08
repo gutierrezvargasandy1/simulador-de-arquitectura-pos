@@ -1,0 +1,67 @@
+services:
+
+  # ========== BASE DE DATOS DEL CENTRAL ==========
+  db-central:
+    image: postgres:17-alpine
+    container_name: db-central
+    environment:
+      POSTGRES_DB: db_central
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5433:5432"
+    volumes:
+      - data-central:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d db_central"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ========== BASE DE DATOS SUCURSAL 1 ==========
+  db-suc1:
+    image: postgres:17-alpine
+    container_name: db-suc1
+    environment:
+      POSTGRES_DB: db_suc1
+      POSTGRES_USER: pos
+      POSTGRES_PASSWORD: pos123
+    ports:
+      - "5434:5432"
+    volumes:
+      - data-suc1:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pos -d db_suc1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ========== BASE DE DATOS SUCURSAL 2 ==========
+  db-suc2:
+    image: postgres:17-alpine
+    container_name: db-suc2
+    environment:
+      POSTGRES_DB: db_suc2
+      POSTGRES_USER: pos
+      POSTGRES_PASSWORD: pos123
+    ports:
+      - "5435:5432"
+    volumes:
+      - data-suc2:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pos -d db_suc2"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ========== VISOR WEB DE BASES DE DATOS ==========
+  adminer:
+    image: adminer
+    container_name: adminer
+    ports:
+      - "8090:8080"
+
+volumes:
+  data-central:
+  data-suc1:
+  data-suc2:
